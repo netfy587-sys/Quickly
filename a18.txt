@@ -1,0 +1,310 @@
+<!DOCTYPE html>
+<html lang="hi">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>Pretty Doesn't Mean Safe — A Guide to Houseplant Toxicity</title>
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link href="https://fonts.googleapis.com/css2?family=DM+Serif+Display:ital@0;1&family=Work+Sans:wght@400;500;600;700&family=IBM+Plex+Mono:wght@400;500&display=swap" rel="stylesheet">
+<style>
+  :root{
+    --bg:#FAF7F2;
+    --panel:#FFFFFF;
+    --ink:#242119;
+    --ink-soft:#5B5648;
+    --danger:#B23A2E;
+    --danger-bg:#F7E9E7;
+    --caution:#B5791F;
+    --caution-bg:#F8EEDD;
+    --safe:#4C7A4F;
+    --safe-bg:#E9F1E7;
+    --line:rgba(36,33,28,0.13);
+  }
+  *{margin:0;padding:0;box-sizing:border-box;}
+  html{scroll-behavior:smooth;}
+  body{background:var(--bg);color:var(--ink);font-family:'Work Sans',sans-serif;line-height:1.55;}
+  img{display:block;width:100%;height:100%;object-fit:cover;}
+  .wrap{max-width:1120px;margin:0 auto;padding:0 32px;}
+  h1,h2,h3{font-family:'DM Serif Display',serif;font-weight:400;letter-spacing:-0.005em;}
+  em{font-style:italic;color:var(--danger);}
+
+  .eyebrow{
+    font-family:'IBM Plex Mono',monospace;font-size:12px;letter-spacing:0.13em;text-transform:uppercase;
+    color:var(--ink-soft);display:flex;align-items:center;gap:9px;
+  }
+  .eyebrow::before{content:'';width:16px;height:1px;background:var(--danger);display:inline-block;}
+
+  nav{position:sticky;top:0;z-index:40;background:rgba(250,247,242,0.9);backdrop-filter:blur(8px);border-bottom:1px solid var(--line);}
+  nav .inner{max-width:1120px;margin:0 auto;padding:18px 32px;display:flex;justify-content:space-between;align-items:center;}
+  nav .brand{font-family:'DM Serif Display',serif;font-size:20px;}
+  nav .links{display:flex;gap:26px;font-size:13px;color:var(--ink-soft);}
+  nav .links a{text-decoration:none;color:inherit;}
+  nav .links a:hover{color:var(--danger);}
+  @media (max-width:700px){nav .links{display:none;}}
+
+  .hero{padding:70px 0 0;}
+  .hero-grid{display:grid;grid-template-columns:1.05fr 0.95fr;gap:56px;align-items:center;}
+  @media (max-width:900px){.hero-grid{grid-template-columns:1fr;}}
+  .hero h1{font-size:clamp(38px,5.6vw,62px);line-height:1.06;margin:20px 0 22px;}
+  .hero p.sub{font-size:16.5px;color:var(--ink-soft);max-width:470px;line-height:1.7;margin-bottom:28px;}
+  .stat-row{display:flex;gap:32px;flex-wrap:wrap;margin-top:6px;}
+  .stat-row .stat b{display:block;font-family:'DM Serif Display',serif;font-size:32px;color:var(--danger);}
+  .stat-row .stat span{font-size:12px;color:var(--ink-soft);}
+  .hero-photo{aspect-ratio:4/5;border-radius:4px;overflow:hidden;position:relative;box-shadow:0 30px 60px -30px rgba(36,33,28,0.35);}
+  .hero-photo .tag{
+    position:absolute;bottom:16px;left:16px;background:rgba(250,247,242,0.94);padding:7px 12px;
+    font-family:'IBM Plex Mono',monospace;font-size:10px;letter-spacing:0.06em;color:var(--ink);border-radius:2px;
+  }
+
+  section{padding:92px 0;}
+  .divider{border-top:1px solid var(--line);}
+  h2.section-title{font-size:clamp(28px,3.8vw,42px);max-width:620px;margin:16px 0 18px;}
+  p.section-lead{max-width:580px;color:var(--ink-soft);font-size:15.5px;line-height:1.75;}
+
+  /* SCALE EXPLAINER */
+  .scale-row{margin-top:50px;display:grid;grid-template-columns:repeat(3,1fr);gap:1px;background:var(--line);border:1px solid var(--line);}
+  @media (max-width:760px){.scale-row{grid-template-columns:1fr;}}
+  .scale-card{background:var(--panel);padding:30px 28px;}
+  .badge{display:inline-flex;align-items:center;gap:7px;font-family:'IBM Plex Mono',monospace;font-size:11px;letter-spacing:0.06em;text-transform:uppercase;padding:5px 11px;border-radius:20px;margin-bottom:16px;}
+  .badge.safe{background:var(--safe-bg);color:var(--safe);}
+  .badge.caution{background:var(--caution-bg);color:var(--caution);}
+  .badge.danger{background:var(--danger-bg);color:var(--danger);}
+  .scale-card h3{font-size:21px;margin-bottom:9px;font-family:'Work Sans';font-weight:600;}
+  .scale-card p{font-size:14px;color:var(--ink-soft);line-height:1.6;}
+
+  /* PLANT VERDICT CARDS */
+  .plant-grid{margin-top:54px;display:grid;grid-template-columns:repeat(2,1fr);gap:30px;}
+  @media (max-width:760px){.plant-grid{grid-template-columns:1fr;}}
+  .plant-card{background:var(--panel);border:1px solid var(--line);border-radius:4px;overflow:hidden;}
+  .plant-card .photo{aspect-ratio:16/10;position:relative;}
+  .plant-card .photo .badge{position:absolute;top:14px;left:14px;margin:0;background:rgba(250,247,242,0.95);}
+  .plant-card .body{padding:24px 24px 26px;}
+  .plant-card .kicker{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:0.07em;color:var(--ink-soft);text-transform:uppercase;margin-bottom:6px;}
+  .plant-card h3{font-size:25px;margin-bottom:10px;}
+  .plant-card p{font-size:14px;color:var(--ink-soft);line-height:1.65;margin-bottom:16px;}
+  .affects{display:flex;flex-wrap:wrap;gap:8px;}
+  .affects span{font-size:11px;padding:4px 10px;background:var(--bg);border:1px solid var(--line);border-radius:20px;color:var(--ink-soft);font-weight:500;}
+
+  /* EDIBLE SECTION */
+  .edible-grid{margin-top:54px;display:grid;grid-template-columns:1fr 1fr;gap:30px;}
+  @media (max-width:760px){.edible-grid{grid-template-columns:1fr;}}
+  .edible-card{background:var(--panel);border:1px solid var(--line);border-radius:4px;overflow:hidden;display:grid;grid-template-columns:0.85fr 1.15fr;}
+  @media (max-width:600px){.edible-card{grid-template-columns:1fr;}}
+  .edible-card .photo{aspect-ratio:1/1;}
+  .edible-card .body{padding:24px 22px;}
+  .edible-card .kicker{font-family:'IBM Plex Mono',monospace;font-size:10.5px;letter-spacing:0.07em;color:var(--safe);text-transform:uppercase;margin-bottom:6px;}
+  .edible-card h3{font-size:22px;margin-bottom:8px;}
+  .edible-card p{font-size:13.5px;color:var(--ink-soft);line-height:1.6;}
+  .caveat{margin-top:12px;padding:10px 12px;background:var(--caution-bg);border-radius:3px;font-size:12.5px;color:#7a5518;line-height:1.5;}
+
+  /* IF INGESTED */
+  .steps{margin-top:54px;display:flex;flex-direction:column;}
+  .step{display:grid;grid-template-columns:64px 1fr;gap:22px;padding:22px 0;border-top:1px solid var(--line);}
+  .step:last-child{border-bottom:1px solid var(--line);}
+  .step .num{font-family:'DM Serif Display',serif;font-size:28px;color:var(--danger);}
+  .step h3{font-size:18px;margin-bottom:6px;font-family:'Work Sans';font-weight:600;}
+  .step p{font-size:14.5px;color:var(--ink-soft);line-height:1.65;}
+
+  .band{background:var(--ink);color:#F4F0E7;padding:84px 0;}
+  .band h2{color:#fff;font-size:clamp(28px,4vw,44px);max-width:640px;margin-bottom:18px;}
+  .band p{color:rgba(244,240,231,0.72);max-width:480px;font-size:15px;line-height:1.7;}
+
+  footer{padding:42px 0;}
+  footer .meta{display:flex;justify-content:space-between;flex-wrap:wrap;gap:14px;font-family:'IBM Plex Mono',monospace;font-size:10.5px;color:var(--ink-soft);padding-top:20px;border-top:1px solid var(--line);}
+</style>
+</head>
+<body>
+
+<nav>
+  <div class="inner">
+    <div class="brand">Pretty ≠ Safe</div>
+    <div class="links">
+      <a href="#scale">The scale</a>
+      <a href="#verdicts">Four verdicts</a>
+      <a href="#edible">Actually edible</a>
+      <a href="#ingested">If it happens</a>
+    </div>
+  </div>
+</nav>
+
+<div class="wrap">
+  <section class="hero">
+    <div class="hero-grid">
+      <div>
+        <div class="eyebrow">A safety-first field guide</div>
+        <h1>The plant that's<br>lovely on your shelf<br><em>isn't lovely eaten.</em></h1>
+        <p class="sub">Most houseplants were bred for looks, not for safety around curious mouths — a toddler's, a cat's, a dog's. This guide sorts common houseplants by what actually happens if they're chewed, and separates that from what's genuinely fine on your own plate.</p>
+        <div class="stat-row">
+          <div class="stat"><b>400k+</b><span>animal poison-control cases/yr involve plants (US, ASPCA)</span></div>
+          <div class="stat"><b>2 wks</b><span>how long dieffenbachia's mouth irritation can last</span></div>
+          <div class="stat"><b>~700</b><span>houseplant species considered toxic to pets</span></div>
+        </div>
+      </div>
+      <div class="hero-photo">
+        <img src="https://images.unsplash.com/photo-1616694547693-b0f829a6cf30?fm=jpg&q=80&w=1400&auto=format&fit=crop" alt="White peace lily flower with green foliage">
+        <div class="tag">PEACE LILY — ELEGANT, AND OFF-LIMITS TO PETS</div>
+      </div>
+    </div>
+  </section>
+
+  <!-- SCALE -->
+  <section id="scale" class="divider">
+    <div class="eyebrow">How this is sorted</div>
+    <h2 class="section-title">Three tiers, based on what the plant actually contains.</h2>
+    <p class="section-lead">"Toxic" isn't one thing — a plant's danger comes from a specific chemical or crystal it makes, and that determines how bad an incident actually gets.</p>
+    <div class="scale-row">
+      <div class="scale-card">
+        <span class="badge safe">Safe</span>
+        <h3>Non-toxic on record</h3>
+        <p>No documented toxic compound for the species in question. Still not a snack — fibre and dirt can upset a stomach regardless — but not poisonous.</p>
+      </div>
+      <div class="scale-card">
+        <span class="badge caution">Mild to moderate</span>
+        <h3>Irritant, rarely dangerous</h3>
+        <p>Usually calcium oxalate crystals or mild compounds — causes drooling, mouth pain, or vomiting. Unpleasant, self-limiting, still worth a vet or doctor call.</p>
+      </div>
+      <div class="scale-card">
+        <span class="badge danger">Toxic</span>
+        <h3>Can cause real harm</h3>
+        <p>Compounds that affect organs, the heart, or breathing in meaningful doses. These need prompt professional attention, not a wait-and-see approach.</p>
+      </div>
+    </div>
+  </section>
+
+  <!-- FOUR VERDICTS -->
+  <section id="verdicts" class="divider">
+    <div class="eyebrow">Case files</div>
+    <h2 class="section-title">Four houseplants everyone owns, and their actual verdict.</h2>
+    <p class="section-lead">All four are common, all four look completely harmless. Here's what's really going on if a pet — or a person — takes a bite.</p>
+
+    <div class="plant-grid">
+
+      <div class="plant-card">
+        <div class="photo">
+          <img src="https://images.unsplash.com/photo-1616694547693-b0f829a6cf30?fm=jpg&q=80&w=1200&auto=format&fit=crop" alt="Peace lily white bloom">
+          <span class="badge caution">Mild to moderate</span>
+        </div>
+        <div class="body">
+          <div class="kicker">Spathiphyllum</div>
+          <h3>Peace Lily</h3>
+          <p>Its leaves and flowers carry calcium oxalate crystals shaped like tiny needles, which puncture the mouth and throat on contact — causing burning, drooling, and swelling within minutes of a bite.</p>
+          <div class="affects"><span>Toxic to cats</span><span>Toxic to dogs</span><span>Irritant to humans</span></div>
+        </div>
+      </div>
+
+      <div class="plant-card">
+        <div class="photo">
+          <img src="https://images.unsplash.com/photo-1625321642799-694ec5bbbb85?fm=jpg&q=80&w=1200&auto=format&fit=crop" alt="Pothos vine green leaves">
+          <span class="badge caution">Mild to moderate</span>
+        </div>
+        <div class="body">
+          <div class="kicker">Epipremnum aureum</div>
+          <h3>Pothos</h3>
+          <p>The same needle-like oxalate crystals as the peace lily, in a plant famous for tolerating total neglect — which is exactly why it ends up trailing within easy reach of a cat on a shelf.</p>
+          <div class="affects"><span>Toxic to cats</span><span>Toxic to dogs</span><span>Irritant to humans</span></div>
+        </div>
+      </div>
+
+      <div class="plant-card">
+        <div class="photo">
+          <img src="https://images.unsplash.com/photo-1631556941887-f81ab0ecfda9?fm=jpg&q=80&w=1200&auto=format&fit=crop" alt="Dieffenbachia plant in white vase">
+          <span class="badge danger">Toxic</span>
+        </div>
+        <div class="body">
+          <div class="kicker">Dieffenbachia seguine</div>
+          <h3>Dumb Cane</h3>
+          <p>Its common name is literal — the same oxalate raphides, in far higher concentration, can swell the tongue and throat enough to temporarily disable speech, with irritation lasting up to two weeks.</p>
+          <div class="affects"><span>Toxic to cats</span><span>Toxic to dogs</span><span>Toxic to humans</span></div>
+        </div>
+      </div>
+
+      <div class="plant-card">
+        <div class="photo">
+          <img src="https://images.unsplash.com/photo-1599719840163-1cd5b7c1fabe?fm=jpg&q=80&w=1200&auto=format&fit=crop" alt="Snake plant in white pot">
+          <span class="badge caution">Mild to moderate</span>
+        </div>
+        <div class="body">
+          <div class="kicker">Dracaena trifasciata</div>
+          <h3>Snake Plant</h3>
+          <p>Contains saponins — compounds that foam and irritate the digestive tract, causing drooling and vomiting in pets. Considerably milder than the oxalate plants above, but still not food.</p>
+          <div class="affects"><span>Mildly toxic to cats</span><span>Mildly toxic to dogs</span><span>Not typically eaten by humans</span></div>
+        </div>
+      </div>
+
+    </div>
+  </section>
+
+  <!-- EDIBLE FOR HUMANS -->
+  <section id="edible" class="divider">
+    <div class="eyebrow">The other side of it</div>
+    <h2 class="section-title">Two plants people actually do eat — with real caveats.</h2>
+    <p class="section-lead">Not every houseplant is a hazard. Some are grown specifically to be eaten — though even these come with a fine print worth knowing.</p>
+
+    <div class="edible-grid">
+      <div class="edible-card">
+        <div class="photo"><img src="https://images.unsplash.com/photo-1629157247277-48f870757026?fm=jpg&q=80&w=900&auto=format&fit=crop" alt="Fresh basil leaves macro"></div>
+        <div class="body">
+          <div class="kicker">Ocimum basilicum</div>
+          <h3>Basil</h3>
+          <p>Entirely edible, leaf to stem, and safe in normal culinary amounts for both people and most pets. Grown on a sunny windowsill, it's one of the few houseplants that's genuinely meant to end up in your mouth.</p>
+        </div>
+      </div>
+
+      <div class="edible-card">
+        <div class="photo"><img src="https://images.unsplash.com/photo-1509423350716-97f9360b4e09?fm=jpg&q=80&w=900&auto=format&fit=crop" alt="Aloe vera plant in white pot"></div>
+        <div class="body">
+          <div class="kicker">Aloe vera</div>
+          <h3>Aloe Vera</h3>
+          <p>The clear inner gel is used in food and skincare and is broadly safe for people in small amounts. But the yellow latex just under the skin, and the whole raw leaf, is a different story.</p>
+          <div class="caveat">Caution: the whole leaf and its latex are toxic to cats and dogs, and the unprocessed latex can act as a strong laxative in humans too — the gel and the leaf are not the same thing.</div>
+        </div>
+      </div>
+    </div>
+  </section>
+
+  <!-- IF INGESTED -->
+  <section id="ingested" class="divider">
+    <div class="eyebrow">If it already happened</div>
+    <h2 class="section-title">What actually helps in the first few minutes.</h2>
+    <p class="section-lead">General guidance only — this isn't a substitute for a vet or a doctor, who can act on the specific plant and amount involved.</p>
+
+    <div class="steps">
+      <div class="step">
+        <div class="num">01</div>
+        <div><h3>Identify the plant, if you can</h3><p>A photo of the plant, or the label it came with, tells a vet or poison control far more than a description — keep a mental note of what you own.</p></div>
+      </div>
+      <div class="step">
+        <div class="num">02</div>
+        <div><h3>Rinse the mouth gently</h3><p>For oxalate plants especially, rinsing removes lingering crystal fragments and can meaningfully reduce ongoing irritation.</p></div>
+      </div>
+      <div class="step">
+        <div class="num">03</div>
+        <div><h3>Call before you act further</h3><p>A vet, a doctor, or a poison control line can tell you whether this specific plant needs urgent care or just observation — don't guess, and don't induce vomiting unless told to.</p></div>
+      </div>
+      <div class="step">
+        <div class="num">04</div>
+        <div><h3>Watch for the slow symptoms</h3><p>Some reactions — kidney effects from lily pollen in cats, for instance — show up hours later. Note the time of ingestion so you can track this accurately.</p></div>
+      </div>
+    </div>
+  </section>
+</div>
+
+<div class="band">
+  <div class="wrap">
+    <h2>Beautiful and edible are two different design briefs.</h2>
+    <p>A houseplant was bred to look good on a shelf. Knowing which ones double as a hazard — and which of your own edible plants have their own fine print — is the whole difference between a scare and a non-event.</p>
+  </div>
+</div>
+
+<div class="wrap">
+  <footer>
+    <div class="meta">
+      <span>PRETTY ≠ SAFE</span>
+      <span>SOURCES: ASPCA ANIMAL POISON CONTROL · UNIVERSITY EXTENSION HORTICULTURE PROGRAMS · UCONN HOME &amp; GARDEN EDUCATION</span>
+      <span>PHOTOGRAPHY VIA UNSPLASH</span>
+    </div>
+  </footer>
+</div>
+
+</body>
+</html>
